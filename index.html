@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple Match</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Temple University Match-3</p>
+        <h1>Temple Match</h1>
+        <p class="subtitle">
+          Swap neighboring Temple-themed icons, build combos, and climb through 100 levels of increasing challenge.
+        </p>
+      </div>
+
+      <div class="login-panel">
+        <label for="username">Player Login</label>
+        <div class="login-row">
+          <input id="username" type="text" maxlength="18" placeholder="Enter your name">
+          <button id="loginButton" type="button">Save Player</button>
+        </div>
+        <p id="playerStatus" class="status-text">Playing as guest. Progress saves after login.</p>
+      </div>
+    </section>
+
+    <section class="instructions-card">
+      <h2>How to Play</h2>
+      <p>
+        Click or tap one tile, then select an adjacent tile to swap. Make rows or columns of 3 or more matching icons
+        to score points. If a swap does not create a match, it will be undone.
+      </p>
+      <ul>
+        <li>Reach the target score before running out of moves.</li>
+        <li>Power-ups unlock on later levels and each one costs 1 move to use.</li>
+        <li>Completed levels can continue automatically or by clicking Next Level.</li>
+      </ul>
+    </section>
+
+    <section class="dashboard">
+      <div class="stat-card">
+        <span class="stat-label">Player</span>
+        <strong id="playerName">Guest</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Level</span>
+        <strong id="levelNumber">1</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Target</span>
+        <strong id="targetScore">700</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Moves</span>
+        <strong id="movesLeft">20</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best</span>
+        <strong id="bestLevel">1</strong>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="control-group">
+        <button id="newGameButton" type="button">Start Level</button>
+        <button id="nextLevelButton" type="button">Next Level</button>
+        <button id="resetProgressButton" type="button" class="secondary">Reset Progress</button>
+      </div>
+
+      <div class="control-group">
+        <button id="extraMovesButton" type="button">Use Extra Moves (+3)</button>
+        <span id="extraMovesCount" class="chip">2 left</span>
+      </div>
+
+      <div class="control-group">
+        <button id="shuffleButton" type="button">Power-Up: Shuffle</button>
+        <span id="shuffleCount" class="chip">Locked until level 3</span>
+      </div>
+
+      <div class="control-group">
+        <button id="clearButton" type="button">Power-Up: Clear 3x3</button>
+        <span id="clearCount" class="chip">Locked until level 6</span>
+      </div>
+    </section>
+
+    <section class="progress-card">
+      <div>
+        <h2>Level Progress</h2>
+        <p id="levelDescription">Easy opener with a gentle target and fewer icon types.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div id="scoreProgress" class="progress-fill"></div>
+        </div>
+        <p id="message" class="message-text">Select two neighboring tiles to begin.</p>
+      </div>
+    </section>
+
+    <section class="board-card">
+      <div class="board-panel">
+        <div class="board-header">
+          <h2>Game Board</h2>
+          <p>Make careful swaps, save moves, and use unlocked power-ups at the right moment.</p>
+        </div>
+        <div id="board" class="board" aria-label="Temple Match game board"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div id="instructionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="instructionTitle">
+    <div class="modal-card">
+      <h2 id="instructionTitle">Welcome to Temple Match</h2>
+      <p class="modal-lead">Learn the basics, then click the button below to start playing.</p>
+      <div class="slide-grid">
+        <article class="slide-card">
+          <div class="slide-icon" aria-hidden="true">🍒 💎 🦉</div>
+          <h3>Match 3+</h3>
+          <p>Swap neighboring icons to create a row or column of at least three identical tiles.</p>
+        </article>
+        <article class="slide-card">
+          <div class="slide-icon" aria-hidden="true">⬌ ✨</div>
+          <h3>Smart Swaps</h3>
+          <p>Only swaps that create a match stay. Invalid swaps are reversed immediately.</p>
+        </article>
+        <article class="slide-card">
+          <div class="slide-icon" aria-hidden="true">🎯 🪄</div>
+          <h3>Win Levels</h3>
+          <p>Reach the target before moves run out. Later levels unlock power-ups that cost 1 move each.</p>
+        </article>
+      </div>
+      <button id="closeInstructionModal" type="button">I Understand, Start Playing</button>
+    </div>
+  </div>
+
+  <div id="badgeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
+    <div class="modal-card badge-card">
+      <div class="badge-medal" aria-hidden="true">🏅</div>
+      <h2 id="badgeTitle">Temple Match Champion</h2>
+      <p class="modal-lead">You completed all 100 levels and earned the top Temple Match badge.</p>
+      <p class="badge-copy">Celebrate your full run, then start over from level 1 whenever you're ready.</p>
+      <button id="startOverButton" type="button">Start Over</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
